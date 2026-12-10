@@ -264,7 +264,7 @@ export function renderAbout() {
       ${section("07", t("about.background"))}
       <div class="bg-grid">
         <div class="bg-card"><p class="bg-k">${esc(t("about.education"))}</p>${bg.education.map((e) => `<p>${esc(e)}</p>`).join("")}</div>
-        <div class="bg-card"><p class="bg-k">${esc(t("about.certifications"))}</p>${bg.certifications.map((c) => `<p class="cert">${esc(c.name)}${c.by ? `<span class="cert-by">${esc(c.by)}${c.url ? ` · <a class="cert-v" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t("about.verify"))}</a>` : ""}</span>` : ""}</p>`).join("")}</div>
+        <div class="bg-card"><p class="bg-k">${esc(t("about.certifications"))}</p>${bg.certifications.map((c) => `<p class="cert">${esc(c.name)}${c.by ? `<span class="cert-by">${esc(c.by)}${c.url ? ` · <a class="cert-v" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t(c.view ? "about.view" : "about.verify"))}</a>` : ""}</span>` : ""}</p>`).join("")}</div>
         <div class="bg-card"><p class="bg-k">${esc(t("about.tools"))}</p><p>${esc(TOOLS)}</p></div>
         <div class="bg-card"><p class="bg-k">${esc(t("about.languages"))}</p><p>${esc(bg.languages)}</p><p class="bg-k">${esc(t("about.interests"))}</p><p>${esc(bg.interests)}</p></div>
       </div>
