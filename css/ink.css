@@ -904,6 +904,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .bg-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .bg-card { padding: 4px 0 0; border-top: 1px dashed var(--pencil-light); }
 .bg-card p { margin: 6px 0 0; font-size: 16.5px; line-height: 1.45; }
+.bg-card .cert-by { display: block; color: var(--pencil); font-size: 14.5px; }
+.bg-card .cert-v { font-family: var(--hand); font-size: 14.5px; color: var(--red-ink); white-space: nowrap; text-decoration: none; }
+.bg-card .cert-v:hover { text-decoration: underline; }
 .bg-card .bg-k { font-family: var(--hand); font-weight: 400; font-size: 16px; color: var(--pencil); margin-top: 12px; }
 .sheet.about .turn { margin-top: 56px; }
 

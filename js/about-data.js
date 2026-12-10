@@ -188,3 +188,14 @@ export const VOCAB = {
     ] }
   ]
 };
+
+// Certifications and course badges. `url` is the issuer's public verification page.
+export const CERTS = [
+  { name: "Cornell Product Management" },
+  { name: "Google Data Analytics" },
+  { name: "Certified ScrumMaster (CSM)" },
+  { name: "Microsoft Azure Data Fundamentals, DP-900 exam prep", by: "Coursera · 2026", url: "https://coursera.org/verify/specialization/JH8VG2FC0R5S" },
+  { name: "Introduction to Jira", by: "Atlassian · 2026", url: "https://coursera.org/verify/FN93E2W6LG30" },
+  { name: "AI Fluency: Framework and Foundations", by: "Claude Academy · 2026", url: "https://academy.claude.com/verify/a5f97598fd203b2d8d0065d640137ad1" },
+  { name: "Claude 101", by: "Claude Academy · 2026", url: "https://academy.claude.com/verify/ea0dc9851850cb27662393641931f8b8" },
+];

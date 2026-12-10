@@ -5,7 +5,7 @@ import { projects } from "../projects/index.js";
 import { stories, road, findStory } from "../stories/index.js";
 import { findProject } from "../projects/index.js";
 import { WORDS } from "../stories/words.js";
-import { FACTS, TOOLS, WORK, GLR_CARD, CAPS, CAP_COLS, FLOW, VOCAB } from "./about-data.js";
+import { FACTS, TOOLS, WORK, GLR_CARD, CAPS, CAP_COLS, FLOW, VOCAB, CERTS } from "./about-data.js";
 
 
 export function renderHome({ intro, stacked }) {
@@ -26,13 +26,13 @@ export function renderHome({ intro, stacked }) {
 const BACKGROUND = {
   en: {
     education: ["McGill University, Desautels Faculty of Management: Master of Management in Analytics, 2026–2027", "Université de Montréal: Bachelor of Communication Sciences, concentration in Marketing, 2019–2022"],
-    certifications: ["Cornell Product Management", "Google Data Analytics", "Certified ScrumMaster (CSM)"],
+    certifications: CERTS,
     languages: "French (native), English (fluent), Spanish and German (conversational)",
     interests: "Quebec U23 100 m champion in track and field; language learning and travel; personal AI projects"
   },
   fr: {
     education: ["Université McGill, Faculté de gestion Desautels : maîtrise en gestion analytique, 2026–2027", "Université de Montréal : baccalauréat en sciences de la communication, concentration marketing, 2019–2022"],
-    certifications: ["Cornell Product Management", "Google Data Analytics", "Certified ScrumMaster (CSM)"],
+    certifications: CERTS,
     languages: "français (langue maternelle), anglais (courant), espagnol et allemand (conversationnel)",
     interests: "champion québécois U23 du 100 m en athlétisme ; apprentissage des langues et voyages ; projets personnels en IA"
   }
@@ -264,7 +264,7 @@ export function renderAbout() {
       ${section("07", t("about.background"))}
       <div class="bg-grid">
         <div class="bg-card"><p class="bg-k">${esc(t("about.education"))}</p>${bg.education.map((e) => `<p>${esc(e)}</p>`).join("")}</div>
-        <div class="bg-card"><p class="bg-k">${esc(t("about.certifications"))}</p>${bg.certifications.map((e) => `<p>${esc(e)}</p>`).join("")}</div>
+        <div class="bg-card"><p class="bg-k">${esc(t("about.certifications"))}</p>${bg.certifications.map((c) => `<p class="cert">${esc(c.name)}${c.by ? `<span class="cert-by">${esc(c.by)}${c.url ? ` · <a class="cert-v" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t("about.verify"))}</a>` : ""}</span>` : ""}</p>`).join("")}</div>
         <div class="bg-card"><p class="bg-k">${esc(t("about.tools"))}</p><p>${esc(TOOLS)}</p></div>
         <div class="bg-card"><p class="bg-k">${esc(t("about.languages"))}</p><p>${esc(bg.languages)}</p><p class="bg-k">${esc(t("about.interests"))}</p><p>${esc(bg.interests)}</p></div>
       </div>
