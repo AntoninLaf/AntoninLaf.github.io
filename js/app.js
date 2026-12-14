@@ -45,9 +45,10 @@ function pageTitle(r) {
   const base = "Antonin Laferrière-Mailfait";
   if (r.name === "about") return `${t("about.title")}, ${base}`;
   if (r.name === "map") return `${t("work.map")}, ${base}`;
-  if (r.name === "project") { const p = findProject(r.slug); if (p) return `${p.text.en.title}, ${base}`; }
+  if (r.name === "project") { const p = findProject(r.slug); if (p) return `${(p.text[lang()] || p.text.en).title}, ${base}`; }
   if (r.name === "story") { const s = findStory(r.slug); if (s) return `${(s.text[lang()] || s.text.en).title}, ${base}`; }
-  return base;
+  if (r.name === "home") return base;
+  return `404, ${base}`;
 }
 
 function render(first) {
@@ -97,6 +98,8 @@ function render(first) {
   if (r.name === "about") { const rd = sheet.querySelector(".road"); if (rd && rd.scrollWidth > rd.clientWidth) rd.scrollLeft = rd.scrollWidth; }   // phones: open the road on the recent years
   if (r.name === "home" && fullSpiral()) cleanup = mountSpiral(sheet, { intro, focus: lastSeen, still: still.matches, compact: false, rerender: () => render(true) });
   if (r.name === "project" || r.name === "story") lastSeen = r.slug;
+  // After a page turn, keyboard and screen-reader users start at the top of the new page, not where the old one left them.
+  if (!first && !same) host.focus({ preventScroll: true });
   prevRoute = r;
   document.title = pageTitle(r);
 }
@@ -106,6 +109,8 @@ function paintChrome() {
   langBtn.innerHTML = lang() === "en" ? `<b>EN</b> / FR` : `EN / <b>FR</b>`;
   langBtn.setAttribute("aria-label", other === "fr" ? "Passer au français" : "Switch to English");
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  askTab.setAttribute("aria-label", t("ask.tab"));
+  askClose.setAttribute("aria-label", t("ask.close"));
   renderAsk(askBody);
 }
 
@@ -117,7 +122,9 @@ langBtn.addEventListener("click", () => {
 
 const askVeil = document.getElementById("ask-veil");
 const callout = document.getElementById("quill-callout");
+let askOpener = null;   // what had focus before the panel opened, to hand it back on close
 function openAsk() {
+  if (!askPanel.classList.contains("open")) askOpener = document.activeElement;
   askPanel.classList.add("open");
   askPanel.setAttribute("aria-hidden", "false");
   askVeil.hidden = false;
@@ -128,12 +135,23 @@ function closeAsk() {
   askPanel.classList.remove("open");
   askPanel.setAttribute("aria-hidden", "true");
   askVeil.hidden = true;
+  if (askOpener && askPanel.contains(document.activeElement)) askOpener.focus();
+  askOpener = null;
 }
+// While the panel is open, Tab stays inside it.
+askPanel.addEventListener("keydown", (e) => {
+  if (e.key !== "Tab") return;
+  const stops = [...askPanel.querySelectorAll("button, a[href], input")].filter((el) => !el.hidden && el.offsetParent !== null);
+  if (!stops.length) return;
+  const first = stops[0], last = stops[stops.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 askTab.addEventListener("click", openAsk);
 askClose.addEventListener("click", closeAsk);
 askVeil.addEventListener("click", closeAsk);
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeAsk();
+  if (e.key === "Escape" && askPanel.classList.contains("open")) closeAsk();
   const typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement && document.activeElement.tagName);
   if (e.key === "?" && !typing && !askPanel.classList.contains("open")) { e.preventDefault(); openAsk(); }
 });
@@ -159,6 +177,12 @@ if (!nudged) {
     setTimeout(() => { callout.hidden = true; }, 9000);
   }, introPlayed ? 2500 : 7000);
 }
+
+// Printing, or saving a page as a PDF: finish every drawing and open every folded note first.
+window.addEventListener("beforeprint", () => {
+  host.querySelectorAll(".ink-on-view").forEach((el) => el.classList.add("inked"));
+  host.querySelectorAll("details").forEach((d) => { d.open = true; });
+});
 
 window.addEventListener("hashchange", () => render(false));
 narrow.addEventListener("change", () => { if (["home", "map"].includes(route().name)) render(true); });

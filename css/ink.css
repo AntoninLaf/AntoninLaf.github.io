@@ -7,7 +7,7 @@
   --paper-shadow: #cfc9ba;
   --ink: #1f2436;
   --ink-soft: #3b4157;
-  --pencil: #7d7a70;
+  --pencil: #66635a;   /* dark enough to read as small text on the paper (4.9:1) */
   --pencil-light: #b3afa3;
   --red-ink: #9e2a2b;
   --green-ink: #2e6b47;
@@ -58,6 +58,10 @@ body::before {
 a { color: inherit; text-decoration-color: var(--pencil-light); text-underline-offset: 3px; }
 a:hover { text-decoration-color: var(--ink); }
 :focus-visible { outline: 2px solid var(--red-ink); outline-offset: 3px; border-radius: 2px; }
+#sheet-host:focus { outline: none; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 50; padding: 8px 14px; background: var(--paper); border: 1.2px solid var(--ink); border-radius: 3px; font-family: var(--hand); font-size: 17px; text-decoration: none; }
+.skip:focus { top: 12px; }
+.noscript { max-width: 640px; margin: 0 auto; padding-top: 12vh; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
 
 /* ---------- top bar ---------- */
@@ -259,9 +263,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .btn:hover { color: var(--red-ink); border-color: var(--red-ink); }
 .btn.quiet { color: var(--pencil); border-color: var(--pencil-light); }
 
-.toc { list-style: none; padding: 0; margin: 10px 0 0; }
-.toc li { padding: 10px 0; border-bottom: 1px dashed var(--pencil-light); display: flex; justify-content: space-between; gap: 20px; align-items: baseline; }
-.toc .where { font-family: var(--hand); font-weight: 300; color: var(--pencil); font-size: 17px; white-space: nowrap; }
 
 /* ---------- the quill: ask me anything ---------- */
 .quill-wrap { position: fixed; right: 26px; bottom: 26px; z-index: 6; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
@@ -344,7 +345,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   flex: 1; font: inherit; font-family: var(--serif); font-size: 18px;
   padding: 12px 14px; background: #fbf9f4; border: 1.5px solid var(--ink); border-radius: 3px; color: var(--ink);
 }
-.ask-input::placeholder { font-family: var(--hand); color: var(--pencil-light); }
+.ask-input::placeholder { font-family: var(--hand); color: var(--pencil); opacity: 1; }
 .ask-input:focus { outline: 2px solid var(--red-ink); outline-offset: 2px; }
 .ask-send {
   font-family: var(--hand); font-size: 19px; color: #fff; background: var(--ink); border-radius: 3px; padding: 0 18px;
@@ -369,10 +370,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .margin-note { transform: none; }
   .place .note { display: none; }
   .map-wrap.stacked { max-width: 420px; }
-  /* the career route stays legible by scrolling sideways instead of shrinking */
-  .career { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .career svg { min-width: 820px; }
-  .career figcaption { position: sticky; left: 0; }
   .map-wrap.stacked .map text { font-size: 22px; }
   .map-wrap.stacked .map text.small { font-size: 18px; }
 }
@@ -403,7 +400,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .page.story .margin:not(:first-child) .margin-note:not(.sticky) { margin-top: 52px; }
 .page.story .margin .margin-note.red { margin-top: 16px; }
 .chapter { font-family: var(--hand); font-weight: 300; font-size: 16px; color: var(--pencil); margin: 0 0 6px; }
-.place-line .years { font-family: var(--hand); color: var(--pencil-light); margin-left: 12px; }
+.place-line .years { font-family: var(--hand); color: var(--pencil); margin-left: 12px; }
 .page > .wide { grid-column: 1 / -1; margin: 36px 0 8px; }
 
 .ink-fig { margin: 0; }
@@ -425,14 +422,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ink-on-view.inked .pencil.inks { animation-delay: 1.2s; }
 .ink-on-view.inked text { animation: fade .6s ease 1s forwards; }
 
-.career .stop.quiet { opacity: .8; }
-.career a.stop { cursor: pointer; }
-.career a.stop .hit { fill: transparent; stroke: none; }
-.career a.stop:hover text, .career a.stop:focus text { fill: var(--red-ink); }
-.career a.stop:hover circle { stroke: var(--red-ink); }
-.career circle { fill: var(--paper); }
-.career a.stop circle { fill: var(--ink); }
-.career a.stop:hover circle { fill: var(--red-ink); }
 
 .tallies { display: flex; flex-wrap: wrap; gap: 18px 36px; margin: 8px 0 22px; }
 .tally { position: relative; padding: 12px 22px 10px; min-width: 150px; }
@@ -456,7 +445,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .words h2 { margin-bottom: 4px; }
 .words h3 { font-family: var(--hand); font-weight: 400; font-size: 20px; color: var(--pencil); margin: 34px 0 6px; }
 .words h3::before { content: "— "; color: var(--red-ink); }
-.words-note:first-of-type h3 { margin-top: 18px; }
 .words p { font-size: 19.5px; line-height: 1.55; }
 .body.words > p:first-of-type { margin-top: 8px; }
 .questions { list-style: none; padding: 0; margin: 0; font-family: var(--hand); font-weight: 300; font-size: 18px; color: var(--ink-soft); }
@@ -464,12 +452,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .questions li::before { content: "?"; position: absolute; left: 2px; color: var(--red-ink); font-weight: 400; }
 .turn { display: flex; flex-wrap: wrap; gap: 14px 28px; margin: 48px 0 0; padding-top: 18px; border-top: 1px dashed var(--pencil-light); }
 
-.toc li { padding: 12px 0; }
-.toc a { text-decoration: none; display: flex; flex-direction: column; gap: 2px; }
-.toc a:hover .toc-title { color: var(--red-ink); }
-.toc-title { font-size: 20px; }
-.toc-where { font-family: var(--hand); font-weight: 300; font-size: 16px; color: var(--pencil); }
-.toc-page { font-family: var(--hand); font-weight: 300; font-size: 16px; color: var(--pencil-light); white-space: nowrap; }
 
 @media (max-width: 860px) {
   .page > .wide { margin: 24px 0 4px; }
@@ -605,9 +587,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .note span { color: var(--ink-soft); }
 .note.c { background: #f3e3e0; }
 @keyframes note-land { from { transform: translateY(-14px) rotate(var(--r)); opacity: 0; } to { transform: rotate(var(--r)); opacity: 1; } }
-.ledger td:first-child { white-space: normal; }
-.ledger tr.kept td:first-child::before { content: "✓ "; color: var(--green-ink); font-family: var(--hand); }
-.ledger tr.cut td:first-child::before { content: "✗ "; color: var(--red-ink); font-family: var(--hand); }
 
 /* ---------- VersyNow: the agent run ---------- */
 .agentrun { margin: 10px 0 16px; }
@@ -658,25 +637,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .board { grid-template-columns: 1fr; }
   .board-pile { display: none; }
   .agentrun-cols { grid-template-columns: 1fr; }
-}
-
-
-/* ---------- About: cases and projects ---------- */
-.toc.cases li { display: block; padding: 16px 0; }
-.toc.cases a { display: grid; grid-template-columns: 34px 1fr; column-gap: 6px; row-gap: 3px; text-decoration: none; }
-.toc.cases .toc-n { font-family: var(--hand); color: var(--pencil); font-size: 18px; grid-row: 1 / span 3; padding-top: 3px; }
-.toc.cases .toc-title { grid-column: 2; font-size: 21px; line-height: 1.3; }
-.toc.cases .toc-where { grid-column: 2; }
-.toc.cases .toc-go { grid-column: 2; font-family: var(--hand); font-size: 16px; color: var(--red-ink); margin-top: 2px; }
-.toc.cases a:hover .toc-title { color: var(--red-ink); }
-.toc.projects a { grid-template-columns: 1fr; }
-.toc.projects .toc-title, .toc.projects .toc-para, .toc.projects .toc-go { grid-column: 1; }
-.toc.projects .toc-para { font-size: 17px; line-height: 1.5; color: var(--ink-soft); margin-top: 4px; }
-.background { margin: 8px 0 0; }
-.background dt { font-family: var(--hand); font-weight: 400; font-size: 17px; color: var(--pencil); margin-top: 14px; }
-.background dd { margin: 2px 0 0; }
-
-.ruled.lifecycle td, .ruled.lifecycle th { width: 33%; white-space: normal; font-size: 16px; }
+}.ruled.lifecycle td, .ruled.lifecycle th { width: 33%; white-space: normal; font-size: 16px; }
 .ruled.lifecycle td:first-child { font-weight: 400; }
 
 /* ---------- the opening: work on a spiral binding ---------- */
@@ -865,7 +826,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .work-card:hover { transform: translateY(-2px); box-shadow: 4px 7px 0 var(--paper-shadow); }
 .wc-where { margin: 0; display: flex; justify-content: space-between; gap: 12px; font-family: var(--hand); font-weight: 300; font-size: 15px; color: var(--pencil); }
-.wc-where span { white-space: nowrap; color: var(--pencil-light); }
+.wc-where span { white-space: nowrap; }
 .work-card h3 { margin: 8px 0 0; font-size: 22px; line-height: 1.25; font-weight: 500; }
 .work-card h3 a { color: var(--ink); text-decoration: none; }
 .work-card h3 a:hover { color: var(--red-ink); }
@@ -877,15 +838,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .wc-links a { color: var(--red-ink); text-decoration: none; }
 .wc-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-/* how I work */
-.how-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-left: 1px dashed var(--pencil-light); }
-.how { margin: 0; padding: 4px 22px 6px; border-right: 1px dashed var(--pencil-light); }
-.how figcaption { font-size: 20px; font-weight: 500; line-height: 1.25; }
-.how figcaption span { display: block; font-family: var(--hand); font-weight: 400; font-size: 17px; color: var(--red-ink); margin-bottom: 4px; }
-.how blockquote { margin: 12px 0 0; font-style: italic; font-size: 17.5px; line-height: 1.45; color: var(--ink-soft); }
-.how blockquote::before { content: "“"; font-size: 26px; line-height: 0; color: var(--pencil-light); margin-right: 2px; vertical-align: -6px; }
-.how-src { margin: 10px 0 0; font-family: var(--hand); font-weight: 300; font-size: 14px; color: var(--pencil); }
-.how-src::before { content: "— "; }
 
 /* in my own words: six notes that open */
 .words-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px 20px; align-items: start; }
@@ -913,8 +865,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (max-width: 960px) {
   .ab-hero { grid-template-columns: 1fr; gap: 28px; }
   .fact-card { transform: none; max-width: 520px; }
-  .how-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); border-left: 0; }
-  .how { border-right: 0; border-top: 1px dashed var(--pencil-light); padding: 14px 16px 16px 0; }
   .bg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
@@ -923,7 +873,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .road figcaption { position: sticky; left: 0; }
   .ab-sec { margin-top: 60px; }
   .work-grid, .words-grid { grid-template-columns: 1fr; }
-  .how-grid, .bg-grid { grid-template-columns: 1fr; }
+  .bg-grid { grid-template-columns: 1fr; }
 }
 
 /* About, depth: section index, toolkit chips, capability map, workflow, vocabulary */
@@ -1168,4 +1118,27 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 @media (max-width: 460px) {
   .cac-workflow ol { grid-template-columns: 1fr; }
+}
+
+/* ---------- on paper: printing a page, or saving it as a PDF ---------- */
+@page { margin: 15mm 14mm; }
+@media print {
+  body { background: #fff; font-size: 11.5pt; overflow: visible; }
+  body::before, .grain, .topbar, .quill-wrap, .ask-panel, .ask-veil, .skip, .ab-toc, .turn, .actions, .spiral-filters, .questions-hint { display: none !important; }
+  #sheet-host { min-height: 0; overflow: visible; }
+  .sheet { padding: 0 !important; animation: none !important; }
+  .sheet.leaving { display: none; }
+  /* every drawing finished, every note in place: nothing waits for a scroll that will never come */
+  *, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; }
+  .ink-on-view .inks { stroke-dasharray: none; stroke-dashoffset: 0; }
+  .ink-on-view text { opacity: 1; }
+  .margin-note.sticky, .monday-controls { position: static; }
+  .road, .caps-wrap, .flow-fig { overflow: visible; }
+  .road svg, .flow-fig svg { min-width: 0; }
+  .fact-card { transform: none; box-shadow: none; }
+  .work-card, .word, .flow-col, .term, .tally, .bg-card, figure, tr, blockquote, .fact-card { break-inside: avoid; }
+  h1, h2, h3, .ab-head, .ab-group { break-after: avoid; }
+  .ab-sec { margin-top: 34px; }
+  .word summary .word-open { display: none; }
+  a { text-decoration: none; }
 }

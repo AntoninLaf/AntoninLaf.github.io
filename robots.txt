@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+# The assistant's notes and the build tools are public, but search results should land on the site itself.
+Disallow: /knowledge.md
+Disallow: /chatbot/
+Disallow: /tools/
+
+Sitemap: https://antoninlaf.github.io/sitemap.xml

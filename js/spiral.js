@@ -5,7 +5,7 @@ import { esc, inkable } from "./ink.js";
 import { projects } from "../projects/index.js";
 import { stories } from "../stories/index.js";
 
-const FILTERS = ["all", "ai", "product", "marketing", "analytics"];
+export const FILTERS = ["all", "ai", "product", "marketing", "analytics"];
 let filter = "all";               // per page load; nothing is stored
 
 // The spiral's geometry. One page per STEP degrees, DY pixels lower each time.

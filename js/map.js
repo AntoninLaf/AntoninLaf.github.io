@@ -103,7 +103,7 @@ export function renderMap(projects, stacked = false) {
 
   return `
   <div class="map-wrap">
-    <svg class="map" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t("map.legend"))}">
+    <svg class="map" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(t("map.legend"))}">
       <path class="route inks" pathLength="1" d="${route}" style="--d:1.2s"/>
       <g class="compass" transform="translate(1150 62)" style="--d:1.0s;--td:1.6s">
         <circle class="pencil inks" pathLength="1" r="17"/>
@@ -150,7 +150,7 @@ function renderStacked(projects) {
   });
   return `
   <div class="map-wrap stacked">
-    <svg class="map" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(t("map.legend"))}">
+    <svg class="map" viewBox="0 0 ${w} ${h}" role="group" aria-label="${esc(t("map.legend"))}">
       <path class="route inks" pathLength="1" d="${route}" style="--d:1.0s"/>
       ${places.join("")}
     </svg>

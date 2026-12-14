@@ -1,12 +1,10 @@
 import { t, lang } from "./i18n.js";
 import { renderMap } from "./map.js";
 import { esc, inkFigure, tally } from "./ink.js";
-import { projects } from "../projects/index.js";
+import { projects, findProject } from "../projects/index.js";
 import { stories, road, findStory } from "../stories/index.js";
-import { findProject } from "../projects/index.js";
 import { WORDS } from "../stories/words.js";
 import { FACTS, TOOLS, WORK, GLR_CARD, CAPS, CAP_COLS, FLOW, VOCAB, CERTS } from "./about-data.js";
-
 
 export function renderHome({ intro, stacked }) {
   return `
@@ -73,7 +71,9 @@ function workCard(item, L) {
 
 // The road: a Gantt chart drawn by hand. Thin bars; the name sits on top of its bar, the role under it.
 function renderRoad(L) {
-  const X0 = 2019.5, X1 = 2027.8, LEFT = 160, RIGHT = 990, TODAY = 2026.8;
+  const X0 = 2019.5, X1 = 2027.8, LEFT = 160, RIGHT = 990;
+  const now = new Date();
+  const TODAY = Math.min(X1 - 0.3, now.getFullYear() + (now.getMonth() + now.getDate() / 31) / 12);   // the "today" line moves on its own
   const x = (yr) => LEFT + (yr - X0) / (X1 - X0) * (RIGHT - LEFT);
   const laneOrder = ["edu", "roles", "ventures"];
   const GAP = 18, TOP = 38, BAR = 11;
@@ -116,8 +116,8 @@ function renderRoad(L) {
   let ticks = "";
   for (let yr = 2020; yr <= 2027; yr++) ticks += `<path class="thin" d="M${x(yr)} ${axisY - 4} V${axisY + 4}"/><text x="${x(yr)}" y="${axisY + 22}" class="hand small" text-anchor="middle">${yr}</text>`;
   return `
-  <figure class="ink-fig wide ink-on-view road">
-    <svg viewBox="0 0 1000 ${H}" role="img" aria-label="${esc(t("about.s.road"))}">
+  <figure class="ink-fig wide ink-on-view road" tabindex="0" role="group" aria-label="${esc(t("about.s.road"))}">
+    <svg viewBox="0 0 1000 ${H}">
       <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V6" class="hatch-line"/></pattern></defs>
       ${lanesSvg}
       <path class="thin" d="M${LEFT - 10} ${axisY} H${RIGHT}"/>
@@ -137,9 +137,9 @@ function renderCaps(L) {
   const rows = CAPS[L] || CAPS.en;
   const label = (v) => t(v === 2 ? "about.cap.core" : v === 1 ? "about.cap.part" : "about.cap.none");
   return `
-      <div class="caps-wrap">
+      <div class="caps-wrap" tabindex="0" role="group" aria-label="${esc(t("about.s.caps"))}">
         <table class="caps">
-          <thead><tr><th></th>${CAP_COLS.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead>
+          <thead><tr><td></td>${CAP_COLS.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead>
           <tbody>${rows.map(([cap, vals]) => `
             <tr><th scope="row">${esc(cap)}</th>${vals.map((v, i) => `<td title="${esc(CAP_COLS[i])}: ${esc(label(v))}">${ball(v)}<span class="sr">${esc(label(v))}</span></td>`).join("")}</tr>`).join("")}
           </tbody>
@@ -163,7 +163,7 @@ function renderFlow(L) {
   const xt = 2 * (bw + gap) + bw / 2, xh = 1 * (bw + gap) + bw / 2;
   const loop = `<path class="pencil" d="M${xt} 100 C${xt} 136 ${xh} 136 ${xh} 102"/><path class="pencil" d="M${xh - 5} 110 L${xh} 101 L${xh + 5} 110"/><text x="${(xt + xh) / 2}" y="140" class="hand small" text-anchor="middle">${esc(t("about.flow.loop"))}</text>`;
   return `
-      ${inkFigure(boxes + loop, { viewBox: "0 0 900 150", caption: t("about.flow.caption"), cls: "wide flow-fig" })}
+      ${inkFigure(boxes + loop, { viewBox: "0 0 900 150", caption: t("about.flow.caption"), cls: "wide flow-fig", scrolls: true })}
       <div class="flow-grid">${flow.map((f, i) => `
         <div class="flow-col ink-on-view">
           <p class="flow-ask">${esc(f.ask)}</p>
@@ -218,7 +218,7 @@ export function renderAbout() {
       </aside>
     </div>
 
-    <nav class="ab-toc">${["about.s.road", "about.s.work", "about.s.caps", "about.s.how", "about.s.vocab", "about.words", "about.background"].map((k, i) => `<a href="#/about" data-jump="ab-${i + 1}"><span>${String(i + 1).padStart(2, "0")}</span>${esc(t(k))}</a>`).join("")}</nav>
+    <nav class="ab-toc" aria-label="${esc(t("about.toc"))}">${["about.s.road", "about.s.work", "about.s.caps", "about.s.how", "about.s.vocab", "about.words", "about.background"].map((k, i) => `<a href="#/about" data-jump="ab-${i + 1}"><span>${String(i + 1).padStart(2, "0")}</span>${esc(t(k))}</a>`).join("")}</nav>
 
     <section class="ab-sec" id="ab-1">
       ${section("01", t("about.s.road"))}
@@ -268,7 +268,7 @@ export function renderAbout() {
         <div class="bg-card"><p class="bg-k">${esc(t("about.tools"))}</p><p>${esc(TOOLS)}</p></div>
         <div class="bg-card"><p class="bg-k">${esc(t("about.languages"))}</p><p>${esc(bg.languages)}</p><p class="bg-k">${esc(t("about.interests"))}</p><p>${esc(bg.interests)}</p></div>
       </div>
-      <nav class="turn">
+      <nav class="turn" aria-label="${esc(t("nav.next"))}">
         <a class="btn" href="mailto:${esc(t("ask.email"))}">${esc(t("about.contact"))}</a>
         <a class="btn quiet" href="#/">${esc(t("nav.back"))}</a>
       </nav>
@@ -329,7 +329,7 @@ export function renderStory(s) {
 
       <aside class="margin"></aside>
       <div class="body">
-        <nav class="turn">
+        <nav class="turn" aria-label="${esc(t("nav.next"))}">
           <a class="btn" href="#/story/${next.slug}">${esc(t("story.next"))}: ${esc(nextTx.title)}</a>
           <a class="btn quiet" href="#/about">${esc(t("story.index"))}</a>
         </nav>

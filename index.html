@@ -4,24 +4,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Antonin Laferrière-Mailfait</title>
-  <meta name="description" content="I frame the right problems, test the critical assumptions, and turn insight into measurable business value. A field notebook of the products and ventures I've worked on: GLRlight, Acteurly, VersyTalks, VersyNow.">
+  <meta name="description" content="I frame the right problems, test the critical assumptions, and turn insight into measurable business value. A field notebook of the products, ventures and analyses I've worked on, across AI, product, growth and marketing analytics.">
+  <meta name="author" content="Antonin Laferrière-Mailfait">
+  <meta name="theme-color" content="#ece8de">
+  <link rel="canonical" href="https://antoninlaf.github.io/">
   <meta property="og:title" content="Antonin Laferrière-Mailfait">
   <meta property="og:description" content="I frame the right problems, test the critical assumptions, and turn insight into measurable business value.">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Antonin Laferrière-Mailfait">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:locale:alternate" content="fr_CA">
   <meta property="og:url" content="https://antoninlaf.github.io/">
   <meta property="og:image" content="https://antoninlaf.github.io/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Antonin Laferrière-Mailfait: a field notebook of products and decisions">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Antonin Laferrière-Mailfait">
+  <meta name="twitter:description" content="I frame the right problems, test the critical assumptions, and turn insight into measurable business value.">
   <meta name="twitter:image" content="https://antoninlaf.github.io/assets/og.png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/kalam-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/ink.css">
+  <link rel="modulepreload" href="js/app.js">
+  <link rel="modulepreload" href="js/i18n.js">
+  <link rel="modulepreload" href="js/ink.js">
+  <link rel="modulepreload" href="js/pages.js">
+  <link rel="modulepreload" href="js/spiral.js">
+  <link rel="modulepreload" href="js/map.js">
+  <link rel="modulepreload" href="js/about-data.js">
+  <link rel="modulepreload" href="projects/index.js">
+  <link rel="modulepreload" href="stories/index.js">
+  <noscript><style>.topbar, .quill-wrap { display: none; }</style></noscript>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Antonin Laferrière-Mailfait", "url": "https://antoninlaf.github.io/", "image": "https://antoninlaf.github.io/assets/og.png", "email": "mailto:Antonin.laferriere-mailfait@mail.mcgill.ca", "jobTitle": "Product Manager, AI & Growth", "worksFor": {"@type": "Organization", "name": "Versy Technologies"}, "address": {"@type": "PostalAddress", "addressLocality": "Montréal", "addressRegion": "QC", "addressCountry": "CA"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "McGill University, Desautels Faculty of Management"}, {"@type": "CollegeOrUniversity", "name": "Université de Montréal"}], "knowsLanguage": ["fr", "en", "es", "de"], "knowsAbout": ["AI product management", "Product management", "Growth", "Marketing analytics"], "sameAs": ["https://www.linkedin.com/in/antonin-laferriere", "https://github.com/AntoninLaf"]}</script>
 </head>
 <body>
+  <a class="skip" href="#sheet-host" data-i18n="nav.skip">Skip to the page</a>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <filter id="paper-grain" x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" stitchTiles="stitch"/>
@@ -43,11 +63,20 @@
     </div>
   </header>
 
-  <main id="sheet-host"></main>
+  <main id="sheet-host" tabindex="-1">
+    <noscript>
+      <section class="sheet noscript">
+        <h1 class="name">Antonin Laferrière-Mailfait</h1>
+        <p class="throughline">I frame the right problems, test the critical assumptions, and turn insight into measurable business value.</p>
+        <p>This notebook is drawn with JavaScript, which is turned off in this browser. Turn it on to open the pages, or reach me directly:</p>
+        <p><a href="mailto:Antonin.laferriere-mailfait@mail.mcgill.ca">Antonin.laferriere-mailfait@mail.mcgill.ca</a> · <a href="https://www.linkedin.com/in/antonin-laferriere">LinkedIn</a> · <a href="https://github.com/AntoninLaf">GitHub</a></p>
+      </section>
+    </noscript>
+  </main>
 
   <div class="quill-wrap" id="quill-wrap">
     <span class="quill-callout" id="quill-callout" hidden></span>
-    <button class="quill" id="ask-tab" type="button">
+    <button class="quill" id="ask-tab" type="button" aria-haspopup="dialog" aria-controls="ask-panel">
       <svg class="quill-icon" viewBox="0 0 48 48" aria-hidden="true">
         <path class="vane" d="M40 6 C31 7 19 17 14 34 C23 33 33 24 40 6 Z"/>
         <path class="spine" d="M40 6 C30 14 20 26 11 42"/>
@@ -58,7 +87,7 @@
     </button>
   </div>
   <div class="ask-veil" id="ask-veil" hidden></div>
-  <aside class="ask-panel" id="ask-panel" aria-hidden="true" role="dialog" aria-labelledby="ask-title">
+  <aside class="ask-panel" id="ask-panel" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ask-title">
     <div class="ask-head">
       <svg class="ask-head-icon" viewBox="0 0 48 48" aria-hidden="true">
         <path class="vane" d="M40 6 C31 7 19 17 14 34 C23 33 33 24 40 6 Z"/>

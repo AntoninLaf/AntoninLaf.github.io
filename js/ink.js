@@ -12,9 +12,9 @@ export function inkable(svg) {
 }
 
 // A figure that draws itself when it scrolls into view.
-export function inkFigure(svgInner, { viewBox, caption = "", cls = "" } = {}) {
+export function inkFigure(svgInner, { viewBox, caption = "", cls = "", scrolls = false } = {}) {
   return `
-  <figure class="ink-fig ink-on-view ${cls}">
+  <figure class="ink-fig ink-on-view ${cls}"${scrolls ? ' tabindex="0"' : ""}>
     <svg viewBox="${viewBox}" role="img" aria-label="${esc(caption)}">${inkable(svgInner)}</svg>
     ${caption ? `<figcaption>${esc(caption)}</figcaption>` : ""}
   </figure>`;
