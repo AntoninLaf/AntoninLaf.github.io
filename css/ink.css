@@ -146,7 +146,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .home.intro .name { animation: write-in 1.5s var(--ease-ink) .2s both; }
 .home.intro .name-underline path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .7s var(--ease-ink) 1.6s forwards; }
 .home.intro .throughline { animation: write-in 1.6s var(--ease-ink) 2.1s both; }
-.home.intro .hero-note { opacity: 0; animation: fade .6s ease 3.9s forwards; }
+.home.intro .hero-note, .home.intro .home-nav { opacity: 0; animation: fade .6s ease 3.9s forwards; }
 @keyframes write-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes fade { to { opacity: 1; } }
@@ -1118,6 +1118,32 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 @media (max-width: 460px) {
   .cac-workflow ol { grid-template-columns: 1fr; }
+}
+
+/* ---------- the Code page ---------- */
+.codepage .code-item { border-top: 1.5px solid var(--ink); padding-top: 16px; margin-top: 56px; }
+.codepage .code-m { margin-top: 74px; }
+.codepage .page > * { min-width: 0; }   /* the code excerpt scrolls inside its box instead of widening the page */
+.codepage .code-item h2 { margin: 4px 0 12px; }
+.code-kind { margin: 0; font-family: var(--hand); font-size: 17px; color: var(--pencil); }
+.code-kind span { color: var(--red-ink); margin-right: 12px; }
+.codepage .wc-tools { margin: 0 0 16px; }
+.code-start { margin: 26px 0 8px; font-family: var(--hand); font-weight: 400; font-size: 18px; color: var(--pencil); }
+.code-files { list-style: none; margin: 0; padding: 0; }
+.code-files li { display: grid; grid-template-columns: minmax(150px, 30%) 1fr; column-gap: 18px; align-items: baseline; padding: 9px 0; border-bottom: 1px dashed var(--pencil-light); }
+.code-files a { color: var(--ink); text-decoration: none; }
+.code-files a:hover code, .code-files a:focus-visible code { color: var(--red-ink); border-color: var(--red-ink); }
+.code-files code, .code-excerpt code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+.code-files code { font-size: 14.5px; border-bottom: 1px solid var(--pencil-light); overflow-wrap: anywhere; }
+.code-files span { font-size: 17px; line-height: 1.4; color: var(--ink-soft); }
+.code-excerpt { margin: 26px 0 0; }
+.code-excerpt pre { margin: 0; padding: 16px 18px; overflow-x: auto; background: #f4f0e7; border: 1.2px solid var(--ink); border-radius: 3px; box-shadow: 3px 4px 0 var(--paper-shadow); }
+.code-excerpt code { font-size: 13.5px; line-height: 1.6; color: var(--ink); white-space: pre; }
+.code-excerpt figcaption { margin-top: 10px; font-family: var(--hand); font-weight: 300; font-size: 15.5px; color: var(--pencil); }
+@media (max-width: 760px) {
+  .code-files li { grid-template-columns: 1fr; row-gap: 2px; }
+  .codepage .code-m { margin-top: 40px; }
+  .codepage .code-item { margin-top: 12px; }
 }
 
 /* ---------- on paper: printing a page, or saving it as a PDF ---------- */

@@ -1,5 +1,5 @@
 import { t, detectLang, setLang, lang } from "./i18n.js";
-import { renderHome, renderAbout, renderProject, renderStory, renderNotFound } from "./pages.js";
+import { renderHome, renderAbout, renderProject, renderStory, renderCode, renderNotFound } from "./pages.js";
 import { findProject } from "../projects/index.js";
 import { findStory } from "../stories/index.js";
 import { armInk } from "./ink.js";
@@ -34,6 +34,7 @@ function route() {
   if (h === "" ) return { name: "home" };
   if (h === "about") return { name: "about" };
   if (h === "map") return { name: "map" };
+  if (h === "code") return { name: "code" };
   const m = h.match(/^p\/([a-z0-9-]+)$/);
   if (m) return { name: "project", slug: m[1] };
   const st = h.match(/^story\/([a-z0-9-]+)$/);
@@ -45,6 +46,7 @@ function pageTitle(r) {
   const base = "Antonin Laferrière-Mailfait";
   if (r.name === "about") return `${t("about.title")}, ${base}`;
   if (r.name === "map") return `${t("work.map")}, ${base}`;
+  if (r.name === "code") return `${t("code.title")}, ${base}`;
   if (r.name === "project") { const p = findProject(r.slug); if (p) return `${(p.text[lang()] || p.text.en).title}, ${base}`; }
   if (r.name === "story") { const s = findStory(r.slug); if (s) return `${(s.text[lang()] || s.text.en).title}, ${base}`; }
   if (r.name === "home") return base;
@@ -64,6 +66,8 @@ function render(first) {
     html = renderHome({ intro: false, stacked: narrow.matches });
   } else if (r.name === "about") {
     html = renderAbout();
+  } else if (r.name === "code") {
+    html = renderCode();
   } else if (r.name === "project") {
     const p = findProject(r.slug);
     html = p ? renderProject(p) : renderNotFound();

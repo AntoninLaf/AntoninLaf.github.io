@@ -1,0 +1,2 @@
+# The rendered notebook is generated from the .ipynb beside it (tools/render-notebook.py).
+code/**/index.html linguist-generated=true

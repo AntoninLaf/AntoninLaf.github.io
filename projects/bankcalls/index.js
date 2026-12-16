@@ -8,7 +8,7 @@ export default {
   kind: { en: "Marketing analytics · Deep learning", fr: "Analytique marketing · Apprentissage profond" },
   tags: ["analytics", "ai"],
   map: { x: 720, y: 190, noteSide: "above" },
-  links: {},
+  links: { code: "code/bank-calls/" },
   text: {
     en: {
       title: "Who should the bank call first?",

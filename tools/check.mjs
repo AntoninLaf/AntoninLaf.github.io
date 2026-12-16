@@ -68,7 +68,7 @@ for (const s of stories) {
 }
 
 // 4. Every internal link points at a page that exists.
-const routes = new Set(["#/", "#/about", "#/map", ...projects.map((p) => `#/p/${p.slug}`), ...stories.map((s) => `#/story/${s.slug}`)]);
+const routes = new Set(["#/", "#/about", "#/map", "#/code", ...projects.map((p) => `#/p/${p.slug}`), ...stories.map((s) => `#/story/${s.slug}`)]);
 for (const [f, src] of [...Object.entries(text), ["index.html", html]]) {
   for (const m of src.matchAll(/["'`](#\/(?:p|story)\/[a-z0-9-]+|#\/[a-z]*)["'`]/g)) {
     if (!routes.has(m[1])) err(`${f}: links to ${m[1]}, which isn't a page`);
@@ -86,6 +86,18 @@ if (about.CAPS.en.length !== about.CAPS.fr.length) err("about-data: the capabili
 if (about.FLOW.en.length !== about.FLOW.fr.length) err("about-data: the workflow has a different number of phases in en and fr");
 const terms = (L) => about.VOCAB[L].reduce((n, g) => n + g.terms.length, 0);
 if (terms("en") !== terms("fr")) err(`about-data: the vocabulary has ${terms("en")} terms in English and ${terms("fr")} in French`);
+// The Code page: anything it links to on this site exists, and every item is written in both languages.
+for (const c of about.CODE) {
+  if (keys(c.text.en) !== keys(c.text.fr)) err(`about-data: code item "${c.id}" doesn't have the same fields in en and fr`);
+  for (const L of ["en", "fr"]) if (c.text[L].files.length !== c.files.length) err(`about-data: code item "${c.id}" (${L}) needs one line per file`);
+  for (const href of [...c.files.map((f) => f[1]), ...c.links.map((l) => l[1])]) {
+    if (href.startsWith("#/")) { if (!routes.has(href)) err(`about-data: code item "${c.id}" links to ${href}, which isn't a page`); continue; }
+    const m = href.match(/^https:\/\/github\.com\/AntoninLaf\/AntoninLaf\.github\.io\/blob\/main\/(.+)$/);
+    const local = m ? m[1] : /^https?:/.test(href) ? null : href.split("#")[0];
+    if (local && !existsSync(at(local))) err(`about-data: code item "${c.id}" points at ${local}, which isn't in the repo`);
+  }
+  for (const [k] of c.links) if (!(k in strings.en)) err(`about-data: code item "${c.id}" uses the string "${k}", which doesn't exist`);
+}
 for (const c of about.CERTS) if (c.url && !/^https:\/\//.test(c.url) && !existsSync(at(c.url))) err(`about-data: the certificate file ${c.url} is missing`);
 
 // 6. Files the page shell points at.

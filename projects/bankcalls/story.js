@@ -302,6 +302,10 @@ export function render(p, L, t) {
       <div class="body">
         <h2 class="h-quiet">${esc(tx.about.h)}</h2>
         <p>${esc(tx.about.p)}</p>
+        <div class="actions">
+          <a class="btn" href="code/bank-calls/" target="_blank" rel="noopener">${esc(t("code.read"))}</a>
+          <a class="btn quiet" href="#/code">${esc(t("code.link"))}</a>
+        </div>
         <h2 class="h-quiet">${esc(tx.questions.h)}</h2>
         <p class="questions-hint">${esc(t("story.questions.hint"))}</p>
         <ul class="questions">${tx.questions.items.map((q) => `<li>${esc(q)}</li>`).join("")}</ul>

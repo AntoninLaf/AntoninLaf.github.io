@@ -199,3 +199,103 @@ export const CERTS = [
   { name: "AI Fluency: Framework and Foundations", by: "Claude Academy · 2026", url: "https://academy.claude.com/verify/a5f97598fd203b2d8d0065d640137ad1" },
   { name: "Claude 101", by: "Claude Academy · 2026", url: "https://academy.claude.com/verify/ea0dc9851850cb27662393641931f8b8" },
 ];
+
+// The Code page: every piece of code a visitor can open, and where to start reading in each.
+// `href` beginning with "code/" or "#/" stays on this site; anything else opens in a new tab.
+const REPO = "https://github.com/AntoninLaf/AntoninLaf.github.io/blob/main/";
+const GLR = "https://github.com/AntoninLaf/glrlight/blob/main/";
+const NB = "code/bank-calls/";
+export const CODE = [
+  {
+    id: "bankcalls",
+    stack: ["Python", "pandas", "scikit-learn", "PyTorch"],
+    links: [["code.read", NB], ["code.file", REPO + "code/bank-calls/bank-calls-ranking.ipynb"], ["code.page", "#/p/bankcalls"]],
+    files: [
+      ["4.4", NB + "#4.4-A-fairer-measure:-ranking-customers-within-the-same-month"],
+      ["5.2", NB + "#5.2-Training-setup"],
+      ["6", NB + "#6.-Experiments"],
+      ["7.4", NB + "#7.4-How-sure-can-I-be-about-the-differences-between-models?"]
+    ],
+    excerpt: `def within_month_pr_auc(y, scores, groups):
+    """PR-AUC computed inside each month, then averaged (weighted by number of calls)."""
+    aps = [average_precision_score(y[g], scores[g]) for g in groups]
+    return float(np.average(aps, weights=[len(g) for g in groups]))
+
+def top_within_month(scores, groups, frac=0.20):
+    """Positions of the top \`frac\` highest-scored calls of each month (a monthly call budget)."""
+    picks = [g[np.argsort(-scores[g], kind="stable")[:max(1, int(round(len(g) * frac)))]] for g in groups]
+    return np.concatenate(picks)`,
+    text: {
+      en: {
+        kind: "Notebook",
+        title: "Who should the bank call first?",
+        what: "A PyTorch network that ranks a bank's prospects, tested against logistic regression, gradient boosted trees and a rule of thumb. About 1,000 lines of Python, with every output and chart from the final run.",
+        how: "My individual project for MGSC 673 at McGill. I used Claude and ChatGPT as learning assistants; the analytical choices are mine.",
+        files: ["The within-month metric, after I found a model could score well by learning the calendar", "The network and its training loop: mini-batches, weighted loss, early stopping", "21 configurations, each averaged over 3 seeds", "A bootstrap to see how much of the gap between models is luck"],
+        caption: "From section 4.4: the metric the whole comparison rests on."
+      },
+      fr: {
+        kind: "Notebook",
+        title: "Qui la banque devrait-elle appeler en premier ?",
+        what: "Un réseau PyTorch qui classe les prospects d'une banque, comparé à une régression logistique, à des arbres boostés et à une règle simple. Environ 1 000 lignes de Python, avec toutes les sorties et tous les graphiques de l'exécution finale.",
+        how: "Mon projet individuel pour MGSC 673 à McGill. J'ai utilisé Claude et ChatGPT comme assistants d'apprentissage ; les choix analytiques sont les miens.",
+        files: ["La mesure par mois, après avoir vu qu'un modèle pouvait bien paraître en apprenant le calendrier", "Le réseau et sa boucle d'entraînement : mini-lots, perte pondérée, arrêt anticipé", "21 configurations, chacune moyennée sur 3 graines", "Un bootstrap pour voir quelle part de l'écart entre les modèles relève du hasard"],
+        caption: "Tiré de la section 4.4 : la mesure sur laquelle repose toute la comparaison."
+      }
+    }
+  },
+  {
+    id: "glrlight",
+    stack: ["TypeScript", "Next.js", "Companies House API", "LLM agent"],
+    links: [["code.repo", "https://github.com/AntoninLaf/glrlight"], ["project.try", "https://glrlight.vercel.app/"], ["code.page", "#/p/glrlight"]],
+    files: [
+      ["lib/risk/engine.ts", GLR + "lib/risk/engine.ts"],
+      ["lib/ai/agent.ts", GLR + "lib/ai/agent.ts"],
+      ["scripts/backtest.ts", GLR + "scripts/backtest.ts"],
+      ["EVALUATION.md", GLR + "EVALUATION.md"]
+    ],
+    text: {
+      en: {
+        kind: "Product",
+        title: "GLRlight",
+        what: "Reads a UK company's public filing record and returns a green, amber or red verdict with every finding dated and sourced. Rules decide the verdict; the model only explains it.",
+        how: "Public repository, live product.",
+        files: ["The 16 rules that decide the verdict. No AI in this file.", "The investigating agent: it chooses what to look at, never the verdict", "The backtest I built to try to falsify my own product", "What the backtest found, and why I don't claim it predicts insolvency"]
+      },
+      fr: {
+        kind: "Produit",
+        title: "GLRlight",
+        what: "Lit le dossier public d'une entreprise britannique et rend un verdict vert, ambre ou rouge, chaque constat daté et sourcé. Les règles décident du verdict ; le modèle ne fait que l'expliquer.",
+        how: "Dépôt public, produit en ligne.",
+        files: ["Les 16 règles qui décident du verdict. Aucune IA dans ce fichier.", "L'agent d'enquête : il choisit quoi examiner, jamais le verdict", "Le test rétrospectif que j'ai construit pour tenter de réfuter mon propre produit", "Ce que le test a révélé, et pourquoi je ne prétends pas prédire l'insolvabilité"]
+      }
+    }
+  },
+  {
+    id: "site",
+    stack: ["JavaScript", "HTML", "CSS", "Cloudflare Worker", "Anthropic API"],
+    links: [["code.repo", "https://github.com/AntoninLaf/AntoninLaf.github.io"]],
+    files: [
+      ["chatbot/worker.js", REPO + "chatbot/worker.js"],
+      ["chatbot/DECISIONS.md", REPO + "chatbot/DECISIONS.md"],
+      ["tools/check.mjs", REPO + "tools/check.mjs"],
+      ["js/spiral.js", REPO + "js/spiral.js"]
+    ],
+    text: {
+      en: {
+        kind: "This site",
+        title: "The notebook and its assistant",
+        what: "No framework and no build step: every page is drawn from one project registry. The assistant answers only from one approved notes file, behind a small proxy that holds the key and caps the cost.",
+        how: "Built with Claude Code as the coding agent. The brief, the design decisions and the content are mine.",
+        files: ["The assistant's proxy: one source of truth, prompt caching, a per-visitor limit", "Why the assistant is built this way, decision by decision", "The check that runs before every deploy: translations, links, project fields", "The opening spiral, drawn from the project registry"]
+      },
+      fr: {
+        kind: "Ce site",
+        title: "Le carnet et son assistant",
+        what: "Aucun framework, aucune étape de compilation : chaque page est dessinée à partir d'un seul registre de projets. L'assistant répond uniquement à partir d'un fichier de notes approuvé, derrière un petit relais qui garde la clé et plafonne le coût.",
+        how: "Construit avec Claude Code comme agent de programmation. Le mandat, les décisions de design et le contenu sont les miens.",
+        files: ["Le relais de l'assistant : une seule source de vérité, mise en cache des requêtes, limite par visiteur", "Pourquoi l'assistant est construit ainsi, décision par décision", "La vérification avant chaque mise en ligne : traductions, liens, champs des projets", "La spirale d'ouverture, dessinée à partir du registre de projets"]
+      }
+    }
+  }
+];

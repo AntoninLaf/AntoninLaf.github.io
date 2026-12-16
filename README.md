@@ -3,6 +3,14 @@
 My field notebook: the problems I've worked on, drawn and written by hand.
 Live at [antoninlaf.github.io](https://antoninlaf.github.io).
 
+## Looking for code?
+
+The [Code page](https://antoninlaf.github.io/#/code) lists everything you can read, with the files to start from:
+
+- **[code/bank-calls](code/bank-calls/)**: a PyTorch notebook that ranks a bank's marketing prospects and tests the network against simpler models (Python, pandas, scikit-learn). [Read it in the browser](https://antoninlaf.github.io/code/bank-calls/).
+- **[GLRlight](https://github.com/AntoninLaf/glrlight)**: UK counterparty screening where rules decide and the model only explains (TypeScript, Next.js).
+- **This site**: the rest of this repository. Start with [`chatbot/worker.js`](chatbot/worker.js), [`chatbot/DECISIONS.md`](chatbot/DECISIONS.md) and [`tools/check.mjs`](tools/check.mjs).
+
 ## How it's built
 
 Plain HTML, CSS and JavaScript. No framework, no build step. GitHub Pages serves the folder as is.
@@ -15,7 +23,7 @@ js/app.js             router (hash-based), language switch, page transitions, th
 js/i18n.js            shared EN/FR strings
 js/spiral.js          the opening: every project as a notebook page on a spiral binding, turned by scrolling
 js/map.js             the same work drawn as a map (#/map); phones and small windows open here
-js/pages.js           map home, about, story and project page renderers
+js/pages.js           map home, about, code, story and project page renderers
 js/about-data.js      the About page's content: facts, work cards, capability map, workflow, vocabulary, certificates
 js/ask.js             the "Ask me anything" panel
 js/ink.js             inking helpers: figures that draw themselves on scroll, hand-drawn tallies
@@ -23,9 +31,11 @@ projects/index.js     the project registry
 projects/<slug>/      one folder per project: index.js (text EN/FR, links, map position, landmark drawing) and story.js (the world: sections, drawings, any interactive piece)
 stories/index.js      the story registry and the road on the About page
 stories/<slug>.js     one file per About story: text (EN/FR), numbers, a hand-drawn diagram
+code/<name>/          code samples: the notebook, its README, and a rendered page
 knowledge.md          the assistant's notes: the only thing it answers from
 chatbot/              the assistant's Cloudflare Worker and the decisions behind it
 tools/check.mjs       the content check that runs before every deploy
+tools/render-notebook.py  turns a notebook under code/ into a page readable in the browser
 tools/og-card.html    the source of the social preview card
 ```
 

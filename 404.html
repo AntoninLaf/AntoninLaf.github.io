@@ -9,7 +9,7 @@
     // The notebook's pages live after a "#". An address typed without it (/about, /p/glrlight) is sent to the right page.
     (function () {
       var path = location.pathname.replace(/\/+$/, "");
-      if (/^\/(about|map|p\/[a-z0-9-]+|story\/[a-z0-9-]+)$/.test(path)) location.replace("/#" + path);
+      if (/^\/(about|map|code|p\/[a-z0-9-]+|story\/[a-z0-9-]+)$/.test(path)) location.replace("/#" + path);
     })();
   </script>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">

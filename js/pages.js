@@ -4,7 +4,7 @@ import { esc, inkFigure, tally } from "./ink.js";
 import { projects, findProject } from "../projects/index.js";
 import { stories, road, findStory } from "../stories/index.js";
 import { WORDS } from "../stories/words.js";
-import { FACTS, TOOLS, WORK, GLR_CARD, CAPS, CAP_COLS, FLOW, VOCAB, CERTS } from "./about-data.js";
+import { FACTS, TOOLS, WORK, GLR_CARD, CAPS, CAP_COLS, FLOW, VOCAB, CERTS, CODE } from "./about-data.js";
 
 export function renderHome({ intro, stacked }) {
   return `
@@ -16,6 +16,11 @@ export function renderHome({ intro, stacked }) {
       </svg>
       <p class="throughline">${esc(t("hero.throughline"))}</p>
       <p class="hero-note">${esc(t("hero.note"))}</p>
+      <nav class="spiral-nav home-nav">
+        <a href="#/about">${esc(t("about.title"))}</a>
+        <a href="#/code">${esc(t("code.link"))}</a>
+        <a href="mailto:${esc(t("ask.email"))}">${esc(t("about.contact"))}</a>
+      </nav>
     </div>
     ${renderMap(projects, stacked)}
   </section>`;
@@ -209,6 +214,7 @@ export function renderAbout() {
         <div class="actions">
           <a class="btn" href="mailto:${esc(t("ask.email"))}">${esc(t("about.contact"))}</a>
           <button type="button" class="btn quiet" data-open-ask>${esc(t("about.ask"))}</button>
+          <a class="btn quiet" href="#/code">${esc(t("code.link"))}</a>
           <a class="btn quiet" href="https://www.linkedin.com/in/antonin-laferriere" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
@@ -357,6 +363,52 @@ export function renderProject(p) {
         <p class="lede">${esc(tx.lede)}</p>
         <p>${esc(t("project.coming"))}</p>
         <div class="actions">${links.join("")}</div>
+      </div>
+    </div>
+  </section>`;
+}
+
+// ---------- Code: every piece of code a visitor can open, and where to start reading ----------
+const codeLink = (href, label, cls = "") => {
+  const here = href.startsWith("#/");
+  return `<a${cls ? ` class="${cls}"` : ""} href="${esc(href)}"${here ? "" : ' target="_blank" rel="noopener"'}>${label}</a>`;
+};
+
+export function renderCode() {
+  const L = lang();
+  return `
+  <section class="sheet codepage">
+    <div class="page">
+      <aside class="margin"><p class="margin-note sticky">${esc(t("code.note"))}</p></aside>
+      <div class="body">
+        <h1>${esc(t("code.title"))}</h1>
+        <p class="lede">${esc(t("code.lede"))}</p>
+      </div>
+      ${CODE.map((c, i) => {
+        const tx = c.text[L] || c.text.en;
+        return `
+      <aside class="margin code-m"><p class="margin-note">${esc(tx.how)}</p></aside>
+      <div class="body code-item" id="code-${c.id}">
+        <p class="code-kind"><span>${String(i + 1).padStart(2, "0")}</span>${esc(tx.kind)}</p>
+        <h2>${esc(tx.title)}</h2>
+        <p class="wc-tools">${c.stack.map((s) => `<span class="chip">${esc(s)}</span>`).join("")}</p>
+        <p>${esc(tx.what)}</p>
+        <h3 class="code-start">${esc(t("code.start"))}</h3>
+        <ul class="code-files">${c.files.map(([name, href], k) => `<li>${codeLink(href, `<code>${esc(/^[\d.]+$/.test(name) ? `${t("code.section")} ${name}` : name)}</code>`)}<span>${esc(tx.files[k])}</span></li>`).join("")}</ul>
+        ${c.excerpt ? `<figure class="code-excerpt"><pre tabindex="0"><code>${esc(c.excerpt)}</code></pre><figcaption>${esc(tx.caption)}</figcaption></figure>` : ""}
+        <div class="actions">${c.links.map(([k, href], j) => codeLink(href, esc(t(k)), j ? "btn quiet" : "btn")).join("")}</div>
+      </div>`;
+      }).join("")}
+      <aside class="margin"></aside>
+      <div class="body">
+        <h2 class="h-quiet">${esc(t("code.private.h"))}</h2>
+        <p>${esc(t("code.private.p"))}</p>
+        <p class="wc-links">${["versytalks", "versynow", "acteurly"].map((slug) => { const p = findProject(slug); return p ? `<a href="#/p/${slug}">${esc((p.text[L] || p.text.en).short || (p.text[L] || p.text.en).title)} →</a>` : ""; }).join("")}</p>
+        <nav class="turn" aria-label="${esc(t("nav.next"))}">
+          <a class="btn" href="mailto:${esc(t("ask.email"))}">${esc(t("about.contact"))}</a>
+          <a class="btn quiet" href="#/about">${esc(t("about.title"))}</a>
+          <a class="btn quiet" href="#/">${esc(t("nav.back"))}</a>
+        </nav>
       </div>
     </div>
   </section>`;
