@@ -192,6 +192,7 @@ export const VOCAB = {
 // Certifications and course badges. `url` is the issuer's public verification page.
 export const CERTS = [
   { name: "Product Management certificate", by: "Cornell Tech, eCornell · 2022", url: "assets/certificates/ecornell-product-management.pdf", view: true },
+  { name: "Machine Learning Specialization", by: "DeepLearning.AI, Stanford Online · 2026", url: "https://coursera.org/verify/specialization/OM581YJAPDW6" },
   { name: "Google Data Analytics" },
   { name: "Certified ScrumMaster (CSM)" },
   { name: "Microsoft Azure Data Fundamentals, DP-900 exam prep", by: "Coursera · 2026", url: "https://coursera.org/verify/specialization/JH8VG2FC0R5S" },
